@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aurral
+  namespace: media
+  labels:
+    app: aurral
+    app.kubernetes.io/name: aurral
+    app.kubernetes.io/instance: aurral
+    app.kubernetes.io/part-of: phoenyxlab
+    app.kubernetes.io/managed-by: kustomize
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: aurral
+  template:
+    metadata:
+      labels:
+        app: aurral
+        app.kubernetes.io/name: aurral
+        app.kubernetes.io/instance: aurral
+        app.kubernetes.io/part-of: phoenyxlab
+        app.kubernetes.io/managed-by: kustomize
+    spec:
+      containers:
+        - name: aurral
+          image: ghcr.io/lklynet/aurral:3.4.0
+          env:
+            - name: TZ
+              value: Asia/Kolkata
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: LIBRARY_FOLDER
+              value: /data/music
+          ports:
+            - name: http
+              containerPort: 3001
+              protocol: TCP
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: media
+              mountPath: /data
+            - name: slskd-completed
+              mountPath: /data/downloads/slskd/completed
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: aurral-config
+        - name: media
+          hostPath:
+            path: /media
+            type: Directory
+        - name: slskd-completed
+          hostPath:
+            path: /downloads/slskd/completed
+            type: Directory

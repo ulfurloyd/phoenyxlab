@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: aurral
+  namespace: media
+  labels:
+    app: aurral
+    app.kubernetes.io/name: aurral
+    app.kubernetes.io/instance: aurral
+    app.kubernetes.io/part-of: phoenyxlab
+    app.kubernetes.io/managed-by: kustomize
+spec:
+  selector:
+    app: aurral
+  ports:
+    - name: http
+      port: 3001
+      targetPort: http
+      protocol: TCP
+  type: ClusterIP

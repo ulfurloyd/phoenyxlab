@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aurral
+  namespace: media
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - aurral.phoenyxlab.xyz
+  rules:
+    - host: aurral.phoenyxlab.xyz
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: aurral
+                port:
+                  number: 3001
