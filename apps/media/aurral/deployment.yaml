@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: aurral
-          image: ghcr.io/lklynet/aurral:3.5.2
+          image: ghcr.io/lklynet/aurral:3.6.0
           env:
             - name: TZ
               value: Asia/Kolkata
